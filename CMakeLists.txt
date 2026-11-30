@@ -26,6 +26,8 @@ cmake_policy(SET CMP0115 NEW) # prefer explicitly set source file extension
 
 include(CMakeDependentOption)
 
+option(FTE_CALCULATE_REVISION "Calculate git revision for published builds" OFF)
+
 option(FTE_TOOLS_START_ENABLED "Tools will all build by default" ON)
 option(FTE_TOOL_QTV "Build fteqtv" OFF) # NOTE: seems unfinished
 option(FTE_TOOL_IMG "Build imgtool" ${FTE_TOOLS_START_ENABLED})
@@ -135,9 +137,21 @@ list(APPEND FTE_COMMON_DEFINITIONS
 
 include(fte_dependencies)
 
+# git revision
+
+if(PROJECT_IS_TOP_LEVEL AND FTE_CALCULATE_REVISION)
+	include(fte_revision)
+else()
+	set(FTE_SVNREVISION "unknown")
+	set(FTE_SVNDATE "unknown")
+	set(FTE_BRANCH "unknown")
+	list(APPEND FTE_COMMON_DEFINITIONS SVNREVISION=${FTE_SVNREVISION})
+	list(APPEND FTE_COMMON_DEFINITIONS SVNDATE=${FTE_SVNDATE})
+	list(APPEND FTE_COMMON_DEFINITIONS FTE_BRANCH=${FTE_BRANCH})
+endif()
+
 # vars
 
-include(fte_revision)
 include(fte_system)
 include(fte_directories)
 include(fte_config)
