@@ -485,7 +485,6 @@ mfunction_t *ED_FindFunction (progfuncs_t *progfuncs, const char *name, progsnum
 			else
 				pnum = prinst.pr_typecurrent;
 		}
-		*prnum = pnum;
 	}
 	else
 		pnum = prinst.pr_typecurrent;
@@ -503,7 +502,10 @@ mfunction_t *ED_FindFunction (progfuncs_t *progfuncs, const char *name, progsnum
 	{
 		func = &pr_progstate[pnum].functions[i];
 		if (!strcmp(func->s_name+progfuncs->funcs.stringtable,name) )
+		{
+			if (prnum) *prnum = pnum;
 			return func;
+		}
 	}
 	return NULL;
 }
