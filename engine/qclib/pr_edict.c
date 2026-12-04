@@ -474,7 +474,7 @@ mfunction_t *ED_FindFunction (progfuncs_t *progfuncs, const char *name, progsnum
 		char *end = NULL;
 		pnum = strtoul(name, &end, 10);
 
-		if (end != name && pnum >= 0 && end[0] == ':' && end[1] != ':')
+		if (end != name && pnum >= 0 && pnum <= prinst.maxprogs && end[0] == ':' && end[1] != ':')
 		{
 			name = end+1;
 		}
