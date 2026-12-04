@@ -466,17 +466,17 @@ mfunction_t *ED_FindFunction (progfuncs_t *progfuncs, const char *name, progsnum
 {
 	mfunction_t		*func;
 	unsigned int				i;
-	char *sep;
 
 	progsnum_t pnum;
 
 	if (prnum)
 	{
-		sep = (char *)strchr(name, ':');
-		if (sep)
+		char *end = NULL;
+		pnum = strtoul(name, &end, 10);
+
+		if (end != name && pnum >= 0 && end[0] == ':' && end[1] != ':')
 		{
-			pnum = atoi(name);
-			name = sep+1;
+			name = end+1;
 		}
 		else
 		{
