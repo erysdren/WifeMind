@@ -261,9 +261,11 @@ if(FTE_ENGINE_CLIENT AND NOT EMSCRIPTEN)
 	if(FTE_ENGINE_USE_OGGVORBIS)
 		if(FTE_VENDOR_DEPENDENCIES)
 			FetchContent_Declare(Ogg
-				URL "https://ftp.osuosl.org/pub/xiph/releases/ogg/libogg-1.3.6.tar.gz"
-				URL_HASH MD5=e2ab08345a440d32e88b2156cf499eb9
+				GIT_REPOSITORY "https://github.com/xiph/ogg.git"
+				GIT_TAG "v1.3.6"
 				EXCLUDE_FROM_ALL
+				GIT_SHALLOW TRUE
+				GIT_PROGRESS TRUE
 				# FIND_PACKAGE_ARGS NAMES Ogg
 				OVERRIDE_FIND_PACKAGE
 			)
