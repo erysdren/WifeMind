@@ -109,9 +109,12 @@ endif()
 if(FTE_PLUGIN_BULLET OR FTE_ENGINE_USE_INTERNAL_BULLET)
 	if(FTE_VENDOR_DEPENDENCIES)
 		FetchContent_Declare(Bullet
-			URL "https://github.com/bulletphysics/bullet3/archive/refs/tags/2.89.tar.gz"
-			URL_HASH MD5=d239b4800ec30513879834be6fcdc376
+			GIT_REPOSITORY "https://github.com/bulletphysics/bullet3.git"
+			GIT_TAG "2.89"
 			EXCLUDE_FROM_ALL
+			GIT_SHALLOW TRUE
+			GIT_PROGRESS TRUE
+			PATCH_COMMAND ${CMAKE_COMMAND} -P "${PROJECT_SOURCE_DIR}/cmake/PatchFile.cmake" -- "CMakeLists.txt" "CMakeLists.txt" "${PROJECT_SOURCE_DIR}/cmake/bullet.patch"
 			# FIND_PACKAGE_ARGS NAMES Bullet
 			OVERRIDE_FIND_PACKAGE
 		)
@@ -143,6 +146,7 @@ if(FTE_PLUGIN_ODE OR FTE_ENGINE_USE_INTERNAL_ODE)
 		EXCLUDE_FROM_ALL
 		GIT_SHALLOW TRUE
 		GIT_PROGRESS TRUE
+		PATCH_COMMAND ${CMAKE_COMMAND} -P "${PROJECT_SOURCE_DIR}/cmake/PatchFile.cmake" -- "CMakeLists.txt" "CMakeLists.txt" "${PROJECT_SOURCE_DIR}/cmake/ode.patch"
 	)
 	set(ODE_DOUBLE_PRECISION OFF CACHE STRING "")
 	set(ODE_WITH_DEMOS OFF CACHE STRING "")
@@ -267,9 +271,12 @@ if(FTE_ENGINE_CLIENT AND NOT EMSCRIPTEN)
 			list(APPEND CMAKE_PREFIX_PATH ${ogg_BINARY_DIR})
 			set(Ogg_DIR ${ogg_BINARY_DIR})
 			FetchContent_Declare(Vorbis
-				URL "https://ftp.osuosl.org/pub/xiph/releases/vorbis/libvorbis-1.3.7.tar.gz"
-				URL_HASH MD5=9b8034da6edc1a17d18b9bc4542015c7
+				GIT_REPOSITORY "https://github.com/xiph/vorbis.git"
+				GIT_TAG "v1.3.7"
 				EXCLUDE_FROM_ALL
+				GIT_SHALLOW TRUE
+				GIT_PROGRESS TRUE
+				PATCH_COMMAND ${CMAKE_COMMAND} -P "${PROJECT_SOURCE_DIR}/cmake/PatchFile.cmake" -- "CMakeLists.txt" "CMakeLists.txt" "${PROJECT_SOURCE_DIR}/cmake/vorbis.patch"
 				# FIND_PACKAGE_ARGS NAMES Vorbis
 				OVERRIDE_FIND_PACKAGE
 			)
