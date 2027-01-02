@@ -13939,6 +13939,13 @@ void PR_DumpPlatform_f(void)
 		{"VF_SKYROOM_CAMERA",	"const float", CS, D("Controls the camera position of the skyroom (which will be drawn underneath transparent sky surfaces). This should move slightly with the real camera, but not so much that the skycamera enters walls. Requires a skyshader with a blend mode on the first pass (or no passes)."), VF_SKYROOM_CAMERA},
 		{"VF_PROJECTIONOFFSET",	"const float", CS|MENU, D("vec2 horizontal+vertical offset for the projection matrix, for weird off-centre rendering."), VF_PROJECTIONOFFSET},
 
+		{"CINSTATE_INVALID",	"const float", CS|MENU, D("Cinematic handle is either invalid or not current playing"), CINSTATE_INVALID},
+		{"CINSTATE_PLAY",	"const float", CS|MENU, D("Start playing cinematic"), CINSTATE_PLAY},
+		{"CINSTATE_LOOP",	"const float", CS|MENU, D("Loop cinematic"), CINSTATE_LOOP},
+		{"CINSTATE_PAUSE",	"const float", CS|MENU, D("Pause cinematic"), CINSTATE_PAUSE},
+		{"CINSTATE_ENDED",	"const float", CS|MENU, D("Cinematic has finished playing"), CINSTATE_ENDED},
+		{"CINSTATE_FLUSHED",	"const float", CS|MENU, D("Cinematic will restart from beginning"), CINSTATE_FLUSHED},
+
 		{"DRAWFLAG_NORMAL",		"const float", CS|MENU, D("Args for drawpic/drawfill/beginpolygon. Not to be confused with the hexen2-compatibility feature."), DRAWFLAG_NORMAL},
 		{"DRAWFLAG_ADD",		"const float", CS|MENU, D("Forces additive blending, overriding any shader settings."), DRAWFLAG_ADD},
 		{"DRAWFLAG_MODULATE",	"const float", CS|MENU, D("Forces alpha blending, overriding any shader settings."), DRAWFLAG_MODULATE},
